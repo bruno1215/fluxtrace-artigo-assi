@@ -1,0 +1,7 @@
+﻿Métrica,Média (%),Mediana (%),Desvio-Padrão (%),Mínimo (%),Máximo (%)
+Match_Estrito (%),11.89,14.29,6.73,0.0,20.0
+Apenas_FT_Estrito (%),61.68,61.25,6.25,50.0,71.43
+Apenas_VT_Estrito (%),26.43,28.57,7.7,14.29,42.86
+Match_Tecnica_Pai (%),48.93,50.0,14.58,20.0,75.0
+Apenas_FT_Pai (%),44.17,40.0,9.71,25.0,60.0
+Apenas_VT_Pai (%),6.91,0.0,9.65,0.0,20.0

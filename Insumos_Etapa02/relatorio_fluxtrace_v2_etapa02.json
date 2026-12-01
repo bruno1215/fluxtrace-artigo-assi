@@ -1,0 +1,48 @@
+{
+  "sample_id": "amostra_teste_pe64.exe",
+  "pipeline_version": "FluxTrace v2.0 Extended (Etapa 02)",
+  "dbi_overhead_analysis": {
+    "native_execution_ms": 516,
+    "pin_instrumented_ms": 531,
+    "overhead_delta_ms": 15,
+    "overhead_percentage": 2.91,
+    "anti_dbi_trigger_detected": true
+  },
+  "inter_tactic_chain": [
+    {
+      "stage": 1,
+      "tactic": "TA0007 - Discovery",
+      "techniques": [
+        "T1082 (System Information Discovery)",
+        "T1012 (Query Registry)",
+        "T1124 (System Time Discovery)"
+      ]
+    },
+    {
+      "stage": 2,
+      "tactic": "TA0005 - Defense Evasion",
+      "techniques": [
+        "T1622",
+        "T1497.001",
+        "T1497.003",
+        "T1678",
+        "T1027.007"
+      ]
+    },
+    {
+      "stage": 3,
+      "action": "Early Process Termination via kernel32.dll!ExitProcess(0) within 12 instructions"
+    }
+  ],
+  "temporal_window_scoring": {
+    "score_sem_janela": 70,
+    "score_com_janela_temporal": 99,
+    "ganho_confianca": 29,
+    "classificacao_risco": "CRITICO"
+  },
+  "hierarchical_mitre_comparison": {
+    "dataset_mean_strict_match_pct": 11.89,
+    "dataset_mean_parent_match_pct": 48.93,
+    "convergence_multiplier": 4.12
+  }
+}

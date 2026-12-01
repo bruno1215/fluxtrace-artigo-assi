@@ -1,0 +1,8 @@
+﻿[INS_TRACE][0x00401510] push rbp ; mov rbp, rsp ; sub rsp, 0x40
+[INS_TRACE][0x00401518] mov rax, gs:[0x60] ; PEB Access detected (BeingDebugged offset +0x2)
+[INS_TRACE][0x00401530] cmp byte ptr [rax+2], 0 ; Anti-Debug PEB flag check
+[INS_TRACE][0x0040157a] rdtsc ; Time Stamp Counter read (EDX:EAX)
+[INS_TRACE][0x004015a8] sub eax, ebx ; cmp eax, 0x3e8 ; Timing overhead threshold check
+[INS_TRACE][0x004015d2] cpuid ; Hypervisor brand string leaf 0x40000000 ("VBoxVBoxVBox")
+[INS_TRACE][0x004016a5] call qword ptr [rip+0x294d] ; Indirect call via GetProcAddress
+[INS_TRACE][0x004016fc] test eax, eax ; jnz 0x00401710 (Branch taken -> Evasive Exit)

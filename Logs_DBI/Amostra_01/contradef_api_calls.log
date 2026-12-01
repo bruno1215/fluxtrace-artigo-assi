@@ -1,0 +1,12 @@
+﻿[PID:4812][TID:4816][0x00401520] CALL kernel32.dll!IsDebuggerPresent() -> RET 0x0
+[PID:4812][TID:4816][0x00401534] CALL kernel32.dll!GetCurrentProcess() -> RET 0xffffffffffffffff
+[PID:4812][TID:4816][0x00401548] CALL kernel32.dll!CheckRemoteDebuggerPresent(hProcess=0xffffffffffffffff, pbDebuggerPresent=0x0061fe94) -> RET 0x1
+[PID:4812][TID:4816][0x00401580] CALL kernel32.dll!GetTickCount() -> RET 0x001a4f10
+[PID:4812][TID:4816][0x00401592] CALL kernel32.dll!Sleep(dwMilliseconds=500) -> RET 0x0
+[PID:4812][TID:4816][0x004015a1] CALL kernel32.dll!GetTickCount() -> RET 0x001a54ef
+[PID:4812][TID:4816][0x004015e0] CALL kernel32.dll!GetSystemInfo(lpSystemInfo=0x0061fe40) -> NUM_PROC=4
+[PID:4812][TID:4816][0x00401615] CALL advapi32.dll!RegOpenKeyExA(hKey=HKLM, lpSubKey="HARDWARE\DESCRIPTION\System\BIOS") -> RET 0x0
+[PID:4812][TID:4816][0x0040164a] CALL advapi32.dll!RegQueryValueExA(lpValueName="SystemProductName") -> DATA="VirtualBox"
+[PID:4812][TID:4816][0x00401690] CALL kernel32.dll!LoadLibraryA(lpLibFileName="kernel32.dll") -> RET 0x7ff8b4a00000
+[PID:4812][TID:4816][0x004016b2] CALL kernel32.dll!GetProcAddress(hModule=0x7ff8b4a00000, lpProcName="GetCurrentProcessId") -> RET 0x7ff8b4a15420
+[PID:4812][TID:4816][0x00401710] CALL kernel32.dll!ExitProcess(uExitCode=0) -> TERMINATE_EARLY

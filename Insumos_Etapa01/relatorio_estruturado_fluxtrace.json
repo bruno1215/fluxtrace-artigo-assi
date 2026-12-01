@@ -1,0 +1,44 @@
+﻿{
+  "sample_id": "amostra_teste_pe64.exe",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pipeline": "FluxTrace v1.0 - Multi-Log DBI Correlation",
+  "correlated_sources": [
+    "contradef_api_calls.log",
+    "contradef_inst_memory.log"
+  ],
+  "behavioral_categories": {
+    "anti_debugging": [
+      "API: kernel32.dll!IsDebuggerPresent",
+      "API: kernel32.dll!CheckRemoteDebuggerPresent",
+      "MEM: Direct PEB read at gs:[0x60]"
+    ],
+    "timing_evasion": [
+      "API: GetTickCount -> Sleep(500) -> GetTickCount (Delta anomaly)",
+      "INS: RDTSC instruction execution"
+    ],
+    "anti_virtualization": [
+      "API: GetSystemInfo (Processor Count Inspection)",
+      "REG: HKLM\\HARDWARE\\DESCRIPTION\\System\\BIOS -> SystemProductName='VirtualBox'",
+      "INS: CPUID leaf 0x40000000"
+    ],
+    "dynamic_api_resolution": [
+      "API: LoadLibraryA('kernel32.dll') + GetProcAddress('GetCurrentProcessId')"
+    ]
+  },
+  "mitre_attack_mapping": {
+    "tactic": "TA0005 - Defense Evasion",
+    "inferred_techniques": [
+      { "id": "T1622", "name": "Debugger Evasion", "confidence": "HIGH" },
+      { "id": "T1497.001", "name": "Virtualization/Sandbox Evasion: System Checks", "confidence": "HIGH" },
+      { "id": "T1497.003", "name": "Virtualization/Sandbox Evasion: Time Based Checks", "confidence": "HIGH" },
+      { "id": "T1678", "name": "Delay Execution", "confidence": "MEDIUM" },
+      { "id": "T1027.007", "name": "Obfuscated Files or Information: Dynamic API Resolution", "confidence": "HIGH" }
+    ]
+  },
+  "virustotal_comparison": {
+    "vt_reported_ta0005": ["T1027.002", "T1497", "T1140"],
+    "strict_match_rate": 0.0,
+    "parent_level_match": ["T1027", "T1497"],
+    "parent_level_match_rate": 40.0
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard de Auditoria DBI - FluxTrace v2.0 (CIn-UFPE)</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 24px; }
+  .header { background: #1e293b; padding: 18px 24px; border-left: 6px solid #10b981; border-radius: 8px; margin-bottom: 20px; }
+  .cards { display: flex; gap: 16px; margin-bottom: 20px; }
+  .card { flex: 1; background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
+  .card h3 { margin: 0 0 8px 0; font-size: 14px; color: #94a3b8; }
+  .card .val { font-size: 26px; font-weight: bold; color: #38bdf8; }
+  .crit { color: #f43f5e !important; }
+  .ok { color: #10b981 !important; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 13.5px; }
+  th { background: #0284c7; color: #fff; }
+  .badge { background: #dc2626; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h2 style="margin:0;">FluxTrace v2.0 — Painel Visual de Auditoria e Correlação Multi-Log DBI</h2>
+    <p style="margin:6px 0 0 0; color:#cbd5e1;">Amostra Auditada: <b>amostra_teste_pe64.exe</b> | Motor DBI: Intel Pin + Contradef | Etapa 02 (CIn-UFPE)</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Score por Janela Temporal</h3><div class="val crit">99 / 100 (CRÍTICO)</div><small>Ganho médio no dataset: +28,79 pts</small></div>
+    <div class="card"><h3>Convergência Técnica-Pai (MITRE)</h3><div class="val ok">48,93% (4,12x)</div><small>Contra 11,89% na comparação estrita</small></div>
+    <div class="card"><h3>Overhead DBI Detectado</h3><div class="val">531 ms (+2,91%)</div><small>Nativo: 516 ms | Delta JIT: +15 ms</small></div>
+    <div class="card"><h3>Cadeia Inter-Táticas</h3><div class="val ok">TA0007 &rarr; TA0005</div><small>3 técnicas Discovery + 5 Evasion</small></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Ordem Temporal</th><th>Fonte do Log DBI</th><th>Evento Bruto Capturado</th><th>Correlação MITRE ATT&CK</th><th>Impacto no Score</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>#01 (0x00401518)</td><td>contradef_inst_memory.log</td><td>mov rax, gs:[0x60] (Leitura direta PEB)</td><td>TA0007 / T1622 (Debugger Evasion)</td><td>+18 pts</td></tr>
+      <tr><td>#02 (0x00401520)</td><td>contradef_api_calls.log</td><td>kernel32.dll!IsDebuggerPresent() + CheckRemoteDebuggerPresent()</td><td>TA0005 / T1622 (Debugger Evasion)</td><td>+16 pts</td></tr>
+      <tr><td>#03 (0x0040157a)</td><td>contradef_inst_memory.log</td><td>rdtsc + GetTickCount() -> Sleep(500) (Delta: 531 ms)</td><td>TA0007 T1124 &rarr; TA0005 T1497.003 / T1678</td><td>+21 pts</td></tr>
+      <tr><td>#04 (0x004015d2)</td><td>Ambos os Logs (Correlacionado)</td><td>RegQueryValueExA('VirtualBox') + CPUID leaf 0x40000000</td><td>TA0007 T1082 &rarr; TA0005 T1497.001</td><td>+26 pts</td></tr>
+      <tr><td>#05 (0x00401710)</td><td>contradef_api_calls.log</td><td>kernel32.dll!ExitProcess(0) (12 instruções após check VM)</td><td><span class="badge">GATILHO EVASIVO CONFIRMADO</span></td><td>+18 pts (Bônus Janela)</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
